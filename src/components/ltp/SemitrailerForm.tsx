@@ -14,6 +14,7 @@ export default function SemitrailerForm({ weightClass }: Props) {
   const [input, setInput] = useState<SemitrailerInput>({
     trekkbilEgenvekt: 0,
     semitrailerEgenvekt: 0,
+    last: 0,
     koplingstrykk: 0,
     tillattTotalvektTrekkbil: 0,
     tillattTotalvektSemitrailer: 0,
@@ -84,13 +85,18 @@ export default function SemitrailerForm({ weightClass }: Props) {
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium mb-1">Koplingstrykk (kg)</label>
-            <p className="text-xs text-text-muted mb-1.5">Vekt overført til trekkbil via svingskiven</p>
+            <p className="text-xs text-text-muted mb-1.5">Tillatt koplingslast fra semitrailerens vognkort (valgfri)</p>
             <input type="number" value={input.koplingstrykk || ''} onChange={(e) => update('koplingstrykk', parseInt(e.target.value) || 0)} placeholder="f.eks. 10 000" className={inputClass} inputMode="numeric" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Tillatt totalvekt kombinasjon (kg)</label>
             <p className="text-xs text-text-muted mb-1.5">Felt F.3 på trekkbilens vognkort</p>
             <input type="number" value={input.tillattTotalvektKombinasjon || ''} onChange={(e) => update('tillattTotalvektKombinasjon', parseInt(e.target.value) || 0)} placeholder="f.eks. 44 000" className={inputClass} inputMode="numeric" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Last (kg)</label>
+            <p className="text-xs text-text-muted mb-1.5">Hvor mye last har du med? (valgfri)</p>
+            <input type="number" value={input.last || ''} onChange={(e) => update('last', parseInt(e.target.value) || 0)} placeholder="f.eks. 25 000" className={inputClass} inputMode="numeric" />
           </div>
         </div>
       </div>

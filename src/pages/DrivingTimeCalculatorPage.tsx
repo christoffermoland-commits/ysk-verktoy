@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { Calculator, Plus, Trash2, ArrowLeft } from 'lucide-react'
+import { Calculator, Plus, Trash2, ArrowLeft, AlertTriangle, Info } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { BreakEntry } from '../types/driving-time'
 import { calculateDrivingTime } from '../utils/driving-time-calculations'
@@ -9,10 +9,16 @@ function getCurrentTime(): string {
   return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`
 }
 
+function formatDuration(minutes: number): string {
+  return `${Math.floor(minutes / 60)}t ${minutes % 60}min`
+}
+
 export default function DrivingTimeCalculatorPage() {
-  const [startTime, setStartTime] = useState('06:00')
   const [currentTime, setCurrentTime] = useState(getCurrentTime)
+  // Åpnes siden før kl. 06, starter vi på nåværende tid i stedet for å anta at dagen startet i går
+  const [startTime, setStartTime] = useState(() => (currentTime < '06:00' ? currentTime : '06:00'))
   const [breaks, setBreaks] = useState<BreakEntry[]>([])
+  const [useExtendedDay, setUseExtendedDay] = useState(false)
 
   const addBreak = () => {
     setBreaks([
@@ -29,10 +35,13 @@ export default function DrivingTimeCalculatorPage() {
     setBreaks(breaks.map((b) => (b.id === id ? { ...b, [field]: value } : b)))
   }
 
-  const validBreaks = breaks.filter((b) => b.startTime !== '')
   const result = useMemo(
-    () => calculateDrivingTime({ startTime, breaks: validBreaks }, currentTime),
-    [startTime, validBreaks, currentTime]
+    () =>
+      calculateDrivingTime(
+        { startTime, breaks: breaks.filter((b) => b.startTime !== ''), useExtendedDay },
+        currentTime
+      ),
+    [startTime, breaks, useExtendedDay, currentTime]
   )
 
   const urgencyColor = (remaining: number, max: number) => {
@@ -72,7 +81,15 @@ export default function DrivingTimeCalculatorPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1.5">Nåværende tid</label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="text-sm font-medium">Nåværende tid</label>
+              <button
+                onClick={() => setCurrentTime(getCurrentTime())}
+                className="text-xs text-accent hover:text-accent-hover transition-colors"
+              >
+                Sett til nå
+              </button>
+            </div>
             <input
               type="time"
               value={currentTime}
@@ -81,6 +98,21 @@ export default function DrivingTimeCalculatorPage() {
             />
           </div>
         </div>
+
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={useExtendedDay}
+            onChange={(e) => setUseExtendedDay(e.target.checked)}
+            className="mt-1 w-4 h-4 accent-[var(--color-accent)]"
+          />
+          <span>
+            <span className="block text-sm font-medium">Bruk utvidet dag (10 timer)</span>
+            <span className="block text-xs text-text-muted">
+              Tillatt maks to ganger per uke. Kryss av bare hvis du ikke har brukt begge denne uken.
+            </span>
+          </span>
+        </label>
 
         {/* Breaks */}
         <div>
@@ -98,6 +130,10 @@ export default function DrivingTimeCalculatorPage() {
           {breaks.length === 0 && (
             <p className="text-sm text-text-muted py-2">Ingen pauser registrert ennå.</p>
           )}
+
+          <p className="text-xs text-text-muted mb-2">
+            Pausen kan deles: først minst 15 min, deretter minst 30 min.
+          </p>
 
           <div className="space-y-2">
             {breaks.map((brk) => (
@@ -134,22 +170,44 @@ export default function DrivingTimeCalculatorPage() {
         </div>
       </div>
 
+      {(result.continuousOverrunMinutes > 0 || result.dailyOverrunMinutes > 0) && (
+        <div className="space-y-2">
+          {result.continuousOverrunMinutes > 0 && (
+            <div className="flex items-start gap-3 bg-danger/5 rounded-xl border border-danger/20 p-4">
+              <AlertTriangle className="w-5 h-5 text-danger flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-text-secondary">
+                Du har kjørt {formatDuration(result.continuousDrivingMinutes)} sammenhengende – {result.continuousOverrunMinutes} min over grensen på 4t 30min. Ta pause nå.
+              </p>
+            </div>
+          )}
+          {result.dailyOverrunMinutes > 0 && (
+            <div className="flex items-start gap-3 bg-danger/5 rounded-xl border border-danger/20 p-4">
+              <AlertTriangle className="w-5 h-5 text-danger flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-text-secondary">
+                Daglig kjøretid er overskredet med {formatDuration(result.dailyOverrunMinutes)} (grense {result.dailyLimit / 60} timer).
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Results */}
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="bg-surface-secondary rounded-xl border border-border-default p-5">
           <div className="text-sm text-text-muted mb-1">Gjenværende før pause</div>
           <div className={`text-3xl font-bold ${urgencyColor(result.remainingBeforeBreak, 270)}`}>
-            {Math.floor(result.remainingBeforeBreak / 60)}t {result.remainingBeforeBreak % 60}min
+            {formatDuration(result.remainingBeforeBreak)}
           </div>
           <div className="text-xs text-text-muted mt-1">
             Neste påkrevde pause kl. {result.nextMandatoryBreakAt}
+            {result.hasFirstSplitPart && ' (30 min holder – første del av delt pause er tatt)'}
           </div>
         </div>
 
         <div className="bg-surface-secondary rounded-xl border border-border-default p-5">
           <div className="text-sm text-text-muted mb-1">Gjenværende daglig kjøretid</div>
-          <div className={`text-3xl font-bold ${urgencyColor(result.remainingDailyDriving, 540)}`}>
-            {Math.floor(result.remainingDailyDriving / 60)}t {result.remainingDailyDriving % 60}min
+          <div className={`text-3xl font-bold ${urgencyColor(result.remainingDailyDriving, result.dailyLimit)}`}>
+            {formatDuration(result.remainingDailyDriving)}
           </div>
           <div className="text-xs text-text-muted mt-1">
             Daglig hvile senest kl. {result.dailyRestStartsAt}
@@ -159,19 +217,25 @@ export default function DrivingTimeCalculatorPage() {
         <div className="bg-surface-secondary rounded-xl border border-border-default p-5">
           <div className="text-sm text-text-muted mb-1">Total kjøretid i dag</div>
           <div className="text-3xl font-bold text-text-primary">
-            {Math.floor(result.totalDrivingMinutes / 60)}t {result.totalDrivingMinutes % 60}min
+            {formatDuration(result.totalDrivingMinutes)}
           </div>
         </div>
 
         <div className="bg-surface-secondary rounded-xl border border-border-default p-5">
-          <div className="text-sm text-text-muted mb-1">Utvidet dag tilgjengelig?</div>
-          <div className={`text-3xl font-bold ${result.canExtendToday ? 'text-success' : 'text-text-muted'}`}>
-            {result.canExtendToday ? 'Ja (10t)' : 'Nei'}
-          </div>
+          <div className="text-sm text-text-muted mb-1">Daglig grense</div>
+          <div className="text-3xl font-bold text-text-primary">{result.dailyLimit / 60} timer</div>
           <div className="text-xs text-text-muted mt-1">
-            Maks 2 ganger per uke
+            {useExtendedDay ? 'Utvidet dag (maks 2 ganger per uke)' : 'Normal dag'}
           </div>
         </div>
+      </div>
+
+      <div className="flex items-start gap-3 text-xs text-text-muted">
+        <Info className="w-4 h-4 flex-shrink-0" />
+        <p>
+          All tid som ikke er registrert som pause, regnes som kjøring. Annet arbeid (lasting, venting o.l.) er ikke pause.
+          Kalkulatoren er et læringsverktøy – fartsskriveren er alltid fasit.
+        </p>
       </div>
 
       {/* Timeline */}

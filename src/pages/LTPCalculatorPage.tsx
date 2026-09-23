@@ -24,7 +24,7 @@ const vehicleOptions: VehicleOption[] = [
     axleConfigs: [
       { value: '2-aksler', label: '2 aksler' },
       { value: '3-aksler', label: '3 aksler (boggi)' },
-      { value: '4-aksler', label: '4 aksler' },
+      { value: '4-aksler', label: '4 aksler (2 foran)' },
     ],
   },
   {
@@ -57,6 +57,7 @@ function getInitialInput(vehicleType: LTPVehicleType): LTPTyngdepunktInput {
     tillattAksellastForan: 0,
     tillattAksellastBak: 0,
     akselavstand: 0,
+    forakselAvstand: 0,
     antallAksler: '2-aksler',
     boggiAvstand: 0,
     lasteromLengde: 0,
@@ -91,19 +92,22 @@ export default function LTPCalculatorPage() {
   }
 
   const harBoggi = input.antallAksler !== '2-aksler'
+  const harDobbelForaksel = input.antallAksler === '4-aksler'
 
   const canCalculate =
     input.egenvektForan > 0 &&
     input.egenvektBak > 0 &&
     input.tillattAksellastForan > 0 &&
     input.tillattAksellastBak > 0 &&
-    input.akselavstand > 0
+    input.akselavstand > 0 &&
+    (!harBoggi || input.boggiAvstand > 0) &&
+    (!harDobbelForaksel || input.forakselAvstand > 0)
 
   const result = canCalculate ? calculateLTPTyngdepunkt(input) : null
 
   // Labels based on vehicle type
   const isSlepvogn = selectedVehicle === 'slepvogn'
-  const frontLabel = isSlepvogn ? 'foraksel(ling)' : 'foraksel'
+  const frontLabel = isSlepvogn ? 'foraksel(ling)' : harDobbelForaksel ? 'forakslene' : 'foraksel'
   const rearLabel = isSlepvogn
     ? (harBoggi ? 'bakaksling/boggi' : 'bakaksling')
     : (harBoggi ? 'bakaksel/boggi' : 'bakaksel')
@@ -273,6 +277,7 @@ export default function LTPCalculatorPage() {
                       </label>
                       <p className="text-xs text-text-muted mb-1.5">
                         Maks tillatt vekt {frontLabel}
+                        {harDobbelForaksel && ' (samlet for begge)'}
                       </p>
                       <input
                         type="number"
@@ -312,7 +317,7 @@ export default function LTPCalculatorPage() {
                     <div>
                       <label className="block text-sm font-medium mb-1">Akselavstand (cm)</label>
                       <p className="text-xs text-text-muted mb-1.5">
-                        {isSlepvogn ? 'Foraksel til bakaksel' : 'Felt L i vognkort – foraksel til '}
+                        {isSlepvogn ? 'Foraksel til bakaksel' : `Fra vognkortet – ${harDobbelForaksel ? '1. foraksel' : 'foraksel'} til `}
                         {!isSlepvogn && (harBoggi ? '1. bakaksel' : 'bakaksel')}
                       </p>
                       <input
@@ -324,6 +329,23 @@ export default function LTPCalculatorPage() {
                         inputMode="numeric"
                       />
                     </div>
+
+                    {harDobbelForaksel && (
+                      <div>
+                        <label className="block text-sm font-medium mb-1">Avstand mellom forakslene (cm)</label>
+                        <p className="text-xs text-text-muted mb-1.5">
+                          Fra 1. til 2. foraksel
+                        </p>
+                        <input
+                          type="number"
+                          value={input.forakselAvstand || ''}
+                          onChange={(e) => update('forakselAvstand', parseInt(e.target.value) || 0)}
+                          placeholder="f.eks. 190"
+                          className={inputClass}
+                          inputMode="numeric"
+                        />
+                      </div>
+                    )}
 
                     {harBoggi && (
                       <div>
@@ -387,7 +409,7 @@ export default function LTPCalculatorPage() {
 
           {!canCalculate && (
             <p className="text-xs text-text-muted text-center">
-              Fyll inn egenvekt, aksellaster og akselavstand for å beregne
+              Fyll inn egenvekt, aksellaster og avstander mellom akslene for å beregne
             </p>
           )}
 
@@ -421,6 +443,7 @@ export default function LTPCalculatorPage() {
                   overhengBak={input.overhengBak}
                   antallAksler={input.antallAksler}
                   boggiAvstand={input.boggiAvstand}
+                  forakselAvstand={input.forakselAvstand}
                   vehicleType={selectedVehicle}
                 />
               )}

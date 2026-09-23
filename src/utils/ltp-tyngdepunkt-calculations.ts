@@ -11,7 +11,11 @@ const FORER_VEKT = 75 // kg – standardvekt for fører
  * tyngdepunktet til lasten bør være, for å utnytte kjøretøyets kapasitet optimalt.
  *
  * Støttede kjøretøytyper:
- * - Lastebil: 2, 3 (boggi), eller 4 aksler. Førervekt 75 kg legges til foraksel.
+ * - Lastebil: 2, 3 (boggi bak), eller 4 aksler (2 foraksler + boggi bak).
+ *   Førervekt 75 kg legges til foraksel.
+ *
+ * Akselavstanden i formelen er avstanden mellom midtpunktet av forakslingen
+ * og midtpunktet av bakakslingen.
  * - Buss: 2 eller 3 aksler (boggi). Førervekt 75 kg legges til foraksel.
  * - Slepvogn: 2 eller 3 aksler. Ingen førervekt (tilhenger).
  *
@@ -81,18 +85,30 @@ export function calculateLTPTyngdepunkt(input: LTPTyngdepunktInput): LTPTyngdepu
     }
   }
 
-  // Beregn effektiv akselavstand (til midtpunktet av boggi for 3+ aksler bak)
+  // Beregn effektiv akselavstand (mellom midtpunktene av foraksling og bakaksling)
   let effektivAkselavstand = input.akselavstand
   const harBoggi = input.antallAksler !== '2-aksler' && input.boggiAvstand > 0
+  const harDobbelForaksel = input.antallAksler === '4-aksler' && input.forakselAvstand > 0
+
+  if (harDobbelForaksel) {
+    const forakselMidtpunkt = input.forakselAvstand / 2
+    effektivAkselavstand -= forakselMidtpunkt
+    forklaring.push(
+      `Foraksler midtpunkt: ${input.forakselAvstand} / 2 = ${forakselMidtpunkt} cm bak 1. foraksel`
+    )
+  }
 
   if (harBoggi) {
     const boggiMidtpunkt = input.boggiAvstand / 2
-    effektivAkselavstand = input.akselavstand + boggiMidtpunkt
+    effektivAkselavstand += boggiMidtpunkt
     forklaring.push(
       `Boggi midtpunkt: ${input.boggiAvstand} / 2 = ${boggiMidtpunkt} cm bak 1. bakaksel`
     )
+  }
+
+  if (harBoggi || harDobbelForaksel) {
     forklaring.push(
-      `Effektiv akselavstand (til boggi midtpunkt): ${input.akselavstand} + ${boggiMidtpunkt} = ${effektivAkselavstand} cm`
+      `Effektiv akselavstand (midtpunkt til midtpunkt): ${effektivAkselavstand} cm`
     )
   }
 

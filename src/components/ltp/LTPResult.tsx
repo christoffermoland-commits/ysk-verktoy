@@ -85,6 +85,9 @@ export default function LTPResult({ result }: Props) {
         <p className="text-sm text-text-secondary">
           {fmt(result.totalVekt)} kg av {fmt(result.maxTillattVekt)} kg tillatt
         </p>
+        <p className="text-sm text-text-primary font-semibold mt-1">
+          Maks nyttelast: {fmt(result.maksNyttelast)} kg
+        </p>
       </div>
 
       {/* Weight breakdown cards */}
@@ -142,7 +145,7 @@ export default function LTPResult({ result }: Props) {
           {/* Max allowed bar (reference) */}
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-text-secondary">Maks tillatt ({result.limitingFactor.includes('vognkort') ? 'vognkort' : 'bruksklasse'})</span>
+              <span className="text-text-secondary">Maks tillatt ({result.limitingFactor.includes('bruksklasse') ? 'bruksklasse' : 'vognkort'})</span>
               <span className="font-medium text-text-primary">{fmt(result.maxTillattVekt)} kg</span>
             </div>
             <div className="w-full h-4 bg-surface-tertiary rounded-full overflow-hidden">

@@ -18,15 +18,25 @@ export interface BreakEntry {
 export interface DrivingSession {
   startTime: string
   breaks: BreakEntry[]
+  /** Bruker en av de to utvidede dagene (10 t) denne uken */
+  useExtendedDay?: boolean
 }
 
 export interface DrivingTimeResult {
   totalDrivingMinutes: number
+  continuousDrivingMinutes: number
   remainingBeforeBreak: number
   remainingDailyDriving: number
+  /** Minutter over 4,5 t sammenhengende kjøring */
+  continuousOverrunMinutes: number
+  /** Minutter over daglig kjøretid */
+  dailyOverrunMinutes: number
+  /** Daglig grense i minutter (540 eller 600) */
+  dailyLimit: number
+  /** Første del (15 min) av en delt pause er tatt */
+  hasFirstSplitPart: boolean
   nextMandatoryBreakAt: string
   dailyRestStartsAt: string
-  canExtendToday: boolean
   timeline: TimelineSegment[]
 }
 

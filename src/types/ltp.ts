@@ -12,6 +12,8 @@ export interface LastebilInput {
 export interface SemitrailerInput {
   trekkbilEgenvekt: number
   semitrailerEgenvekt: number
+  /** Last på semitraileren (kg) – 0 gir bare maks nyttelast */
+  last: number
   koplingstrykk: number
   tillattTotalvektTrekkbil: number
   tillattTotalvektSemitrailer: number
@@ -19,8 +21,12 @@ export interface SemitrailerInput {
 }
 
 export interface VogntogInput {
-  lastebilTotalvekt: number
-  tilhengerTotalvekt: number
+  lastebilEgenvekt: number
+  lastebilTillattTotalvekt: number
+  tilhengerEgenvekt: number
+  tilhengerTillattTotalvekt: number
+  /** Samlet last på bil og tilhenger (kg) – 0 gir bare maks nyttelast */
+  last: number
   dVerdi: number
   tillattVogntogvekt: number
 }
@@ -28,6 +34,8 @@ export interface VogntogInput {
 export interface LTPResult {
   totalVekt: number
   maxTillattVekt: number
+  /** Maks last kjøretøyet/kombinasjonen kan ta (maks tillatt vekt − egenvekt) */
+  maksNyttelast: number
   ledigKapasitet: number
   isLegal: boolean
   limitingFactor: string

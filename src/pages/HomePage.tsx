@@ -9,7 +9,7 @@ export default function HomePage() {
       <section className="text-center space-y-4">
         <div className="flex justify-center">
           <img
-            src="/otl-logo.png"
+            src="/otl-logo-web.png"
             alt="Opplæringskontoret Transport & Logistikk Agder"
             className="h-24 sm:h-28 w-auto"
           />

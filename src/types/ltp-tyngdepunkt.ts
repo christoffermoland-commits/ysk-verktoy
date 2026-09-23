@@ -1,5 +1,6 @@
 export type LTPVehicleType = 'lastebil' | 'buss' | 'slepvogn'
 
+/** 3-aksler = 1 foraksel + boggi bak. 4-aksler = 2 foraksler + boggi bak (8x4). */
 export type AxleConfig = '2-aksler' | '3-aksler' | '4-aksler'
 
 export interface LTPTyngdepunktInput {
@@ -13,8 +14,10 @@ export interface LTPTyngdepunktInput {
   tillattAksellastForan: number
   /** Tillatt aksellast bak/boggi (kg) – fra vognkort */
   tillattAksellastBak: number
-  /** Akselavstand i cm – avstand mellom foraksel og bakaksel (eller 1. bakaksel) */
+  /** Akselavstand i cm – fra (1.) foraksel til (1.) bakaksel */
   akselavstand: number
+  /** Avstand mellom de to forakslene (cm) – kun for 4-akslet */
+  forakselAvstand: number
   /** Antall aksler */
   antallAksler: AxleConfig
   /** Avstand mellom aksler i boggi (cm) – kun for 3-akslet+ */

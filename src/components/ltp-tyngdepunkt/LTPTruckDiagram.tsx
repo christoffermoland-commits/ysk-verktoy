@@ -13,6 +13,8 @@ interface Props {
   antallAksler: AxleConfig
   /** Boggiavstand i cm (for 3-aksler+) */
   boggiAvstand: number
+  /** Avstand mellom forakslene i cm (for 4-aksler) */
+  forakselAvstand: number
   /** Kjøretøytype */
   vehicleType: LTPVehicleType
 }
@@ -24,6 +26,7 @@ export default function LTPVehicleDiagram({
   overhengBak,
   antallAksler,
   boggiAvstand,
+  forakselAvstand,
   vehicleType,
 }: Props) {
   // SVG dimensions
@@ -52,7 +55,7 @@ export default function LTPVehicleDiagram({
 
   // 4-axle: front boggi
   const is4Axle = antallAksler === '4-aksler'
-  const frontAxle2X = is4Axle ? frontAxleX + 30 * scale : frontAxleX
+  const frontAxle2X = is4Axle ? frontAxleX + forakselAvstand * scale : frontAxleX
 
   // Lasterom
   const lasteromEndX = rearEffectiveX + overhengBak * scale

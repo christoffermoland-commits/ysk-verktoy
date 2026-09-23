@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Pages-prosjekt. Pages støtter eget subdomene med CNAME hos
+  // ekstern DNS (Domeneshop), uten å flytte hele otl-agder.no til Cloudflare.
+  // Uten 404.html i dist serverer Pages index.html for alle adresser (SPA).
+  "name": "otl-sjaforverktoy",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2025-01-01"
+}

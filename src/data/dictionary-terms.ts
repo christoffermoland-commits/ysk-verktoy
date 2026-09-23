@@ -322,7 +322,7 @@ export const dictionaryTerms: DictionaryTerm[] = [
   },
   {
     id: 'surring',
-    term: 'Surring (nedspänning)',
+    term: 'Surring (nedspenning)',
     definition: 'Metode for å sikre last ved å spenne stropper over lasten ned mot lasteplanet. Friksjonskraften mellom last og gulv er avgjørende for antall stropper som trengs.',
     category: 'lasting-sikring',
     relatedTerms: ['sikringskraft'],
@@ -336,7 +336,7 @@ export const dictionaryTerms: DictionaryTerm[] = [
   {
     id: 'stf-verdi',
     term: 'STF-verdi (Standard Tension Force)',
-    definition: 'Forspenningskraften som en strammeinnretning (ratchet) kan gi. Oppgis i daN. Viktig for å beregne antall stropper ved nedspänning.',
+    definition: 'Forspenningskraften som en strammeinnretning (ratchet) kan gi. Oppgis i daN. Viktig for å beregne antall stropper ved nedspenning.',
     category: 'lasting-sikring',
     relatedTerms: ['lc-verdi'],
   },

@@ -8,6 +8,7 @@ import DrivingTimePage from './pages/DrivingTimePage'
 import DrivingTimeCalculatorPage from './pages/DrivingTimeCalculatorPage'
 import UlykkeshandteringPage from './pages/UlykkeshandteringPage'
 import DagligKontrollPage from './pages/DagligKontrollPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="kjore-hviletid/kalkulator" element={<DrivingTimeCalculatorPage />} />
         <Route path="ulykkeshandtering" element={<UlykkeshandteringPage />} />
         <Route path="daglig-kontroll" element={<DagligKontrollPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   )

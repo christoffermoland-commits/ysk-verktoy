@@ -1,16 +1,22 @@
-import { useState } from 'react'
-import { NavLink, Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { navItems } from '../../data/navigation'
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { pathname } = useLocation()
+
+  // Lukk mobilmenyen ved all navigasjon, også via logoen
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
 
   return (
     <header className="sticky top-0 z-50 bg-surface-secondary/80 backdrop-blur-md border-b border-border-default">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 text-text-primary hover:text-accent transition-colors">
-          <img src="/otl-logo.png" alt="OTL Agder" className="h-9 w-auto" />
+          <img src="/otl-logo-web.png" alt="OTL Agder" className="h-9 w-auto" />
           <span className="font-bold text-lg">OTL Sjåførverktøy</span>
         </Link>
 
@@ -37,6 +43,8 @@ export default function Navbar() {
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? 'Lukk meny' : 'Åpne meny'}
+          aria-expanded={mobileOpen}
           className="md:hidden p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-tertiary transition-colors"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
