@@ -15,19 +15,23 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-surface-secondary/80 backdrop-blur-md border-b border-border-default">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 text-text-primary hover:text-accent transition-colors">
-          <img src="/otl-logo-web.png" alt="OTL Agder" className="h-9 w-auto" />
-          <span className="font-bold text-lg">OTL Sjåførverktøy</span>
+        <Link to="/" className="flex items-center gap-2.5 min-w-0 text-text-primary hover:text-accent transition-colors">
+          {/* Logoen er laget for lys bakgrunn */}
+          <span className="flex-shrink-0 bg-white rounded-lg p-1">
+            <img src="/otl-logo-web.png" alt="OTL Agder" className="h-8 w-auto" />
+          </span>
+          <span className="font-bold text-lg whitespace-nowrap">OTL Sjåførverktøy</span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        {/* Desktop nav – korte navn så alt får plass på én linje */}
+        <nav className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
+              title={item.label}
               className={({ isActive }) =>
-                `flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                `flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive
                     ? 'bg-accent/10 text-accent'
                     : 'text-text-secondary hover:text-text-primary hover:bg-surface-tertiary'
@@ -35,7 +39,7 @@ export default function Navbar() {
               }
             >
               <item.icon className="w-4 h-4" />
-              {item.label}
+              {item.shortLabel}
             </NavLink>
           ))}
         </nav>
@@ -45,7 +49,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? 'Lukk meny' : 'Åpne meny'}
           aria-expanded={mobileOpen}
-          className="md:hidden p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-tertiary transition-colors"
+          className="lg:hidden flex-shrink-0 p-3 -mr-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-tertiary transition-colors"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -53,7 +57,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <nav className="md:hidden border-t border-border-default bg-surface-secondary px-4 pb-4">
+        <nav className="lg:hidden border-t border-border-default bg-surface-secondary px-4 pb-4">
           {navItems.map((item) => (
             <NavLink
               key={item.path}

@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Crosshair, Calculator, Info, AlertTriangle, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react'
 import type { AxleConfig, LTPVehicleType, LTPTyngdepunktInput } from '../types/ltp-tyngdepunkt'
 import { calculateLTPTyngdepunkt } from '../utils/ltp-tyngdepunkt-calculations'
-import LTPVehicleDiagram from '../components/ltp-tyngdepunkt/LTPTruckDiagram'
+import LTPVisuals from '../components/ltp-tyngdepunkt/LTPVisuals'
+import PageHeader from '../components/layout/PageHeader'
 
 const inputClass =
   'w-full px-3 py-2.5 bg-surface-tertiary border border-border-default rounded-lg text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500'
@@ -113,15 +114,8 @@ export default function LTPCalculatorPage() {
     : (harBoggi ? 'bakaksel/boggi' : 'bakaksel')
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="text-center space-y-2 pt-2">
-        <div className="text-4xl">🎯</div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold">LTP-kalkulator</h1>
-        <p className="text-sm text-text-secondary max-w-md mx-auto">
-          Finn Lastens TyngdePunkt – hvor lasten bør plasseres i lasterommet
-        </p>
-      </div>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <PageHeader path="/ltp-kalkulator" subtitle="Finn lastens tyngdepunkt – hvor lasten bør plasseres i lasterommet" />
 
       {/* Info card */}
       <div className="flex items-start gap-3 bg-orange-500/5 rounded-xl border border-orange-500/10 p-4">
@@ -434,19 +428,8 @@ export default function LTPCalculatorPage() {
                 )}
               </div>
 
-              {/* Vehicle diagram */}
-              {input.lasteromLengde > 0 && input.overhengBak > 0 && (
-                <LTPVehicleDiagram
-                  ltp={result.ltp}
-                  akselavstand={input.akselavstand}
-                  lasteromLengde={input.lasteromLengde}
-                  overhengBak={input.overhengBak}
-                  antallAksler={input.antallAksler}
-                  boggiAvstand={input.boggiAvstand}
-                  forakselAvstand={input.forakselAvstand}
-                  vehicleType={selectedVehicle}
-                />
-              )}
+              {/* Tegninger: sidetegning, lasting og vektstang */}
+              <LTPVisuals input={input} result={result} />
 
               {/* Weight breakdown */}
               <div className="grid grid-cols-3 gap-3">

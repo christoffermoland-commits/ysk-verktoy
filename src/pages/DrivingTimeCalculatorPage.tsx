@@ -3,6 +3,7 @@ import { Calculator, Plus, Trash2, ArrowLeft, AlertTriangle, Info } from 'lucide
 import { Link } from 'react-router-dom'
 import type { BreakEntry } from '../types/driving-time'
 import { calculateDrivingTime } from '../utils/driving-time-calculations'
+import PageHeader from '../components/layout/PageHeader'
 
 function getCurrentTime(): string {
   const now = new Date()
@@ -52,21 +53,13 @@ export default function DrivingTimeCalculatorPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-3xl mx-auto space-y-6">
       <Link to="/kjore-hviletid" className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-accent transition-colors">
         <ArrowLeft className="w-4 h-4" />
         Tilbake til regler
       </Link>
 
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
-          <Calculator className="w-5 h-5 text-accent" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">Kjøretidskalkulator</h1>
-          <p className="text-sm text-text-secondary">Beregn gjenværende kjøretid</p>
-        </div>
-      </div>
+      <PageHeader path="/kjore-hviletid" title="Kjøretidskalkulator" icon={Calculator} subtitle="Beregn gjenværende kjøretid" />
 
       {/* Input form */}
       <div className="bg-surface-secondary rounded-xl border border-border-default p-6 space-y-4">

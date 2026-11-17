@@ -8,11 +8,14 @@ export default function HomePage() {
       {/* Hero – Mattehjelpen-style centered header */}
       <section className="text-center space-y-4">
         <div className="flex justify-center">
-          <img
-            src="/otl-logo-web.png"
-            alt="Opplæringskontoret Transport & Logistikk Agder"
-            className="h-24 sm:h-28 w-auto"
-          />
+          {/* Logoen er laget for lys bakgrunn */}
+          <div className="bg-white rounded-2xl px-5 py-4 shadow-lg">
+            <img
+              src="/otl-logo-web.png"
+              alt="Opplæringskontoret Transport & Logistikk Agder"
+              className="h-20 sm:h-24 w-auto"
+            />
+          </div>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
           <span className="text-accent">OTL</span>{' '}
@@ -33,16 +36,17 @@ export default function HomePage() {
             <Link
               key={item.path}
               to={item.path}
-              className={`group relative bg-surface-secondary rounded-2xl border border-border-default p-5 sm:p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${item.colorBorder} ${item.colorGlow}`}
+              className={`group relative min-w-0 bg-surface-secondary rounded-2xl border border-border-default p-4 sm:p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${item.colorBorder} ${item.colorGlow}`}
             >
-              {/* Colored icon box with emoji */}
-              <div className={`w-14 h-14 rounded-xl ${item.color} flex items-center justify-center mb-4 transition-transform group-hover:scale-110`}>
-                <span className="text-2xl">{item.emoji}</span>
+              {/* Colored icon box */}
+              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl ${item.color} flex items-center justify-center mb-4 transition-transform group-hover:scale-110`}>
+                <item.icon className={`w-6 h-6 sm:w-7 sm:h-7 ${item.colorText}`} />
               </div>
 
               {/* Label */}
-              <h3 className={`font-bold text-base sm:text-lg mb-1 ${item.colorText} transition-colors`}>
-                {item.label}
+              {/* Label – lange ord deles med myk bindestrek på smale skjermer */}
+              <h3 className={`font-bold text-base sm:text-lg mb-1 break-words hyphens-manual ${item.colorText} transition-colors`}>
+                {item.cardTitle ?? item.label}
               </h3>
 
               {/* Description */}

@@ -5,6 +5,7 @@ import WeightClassSelector from '../components/ltp/WeightClassSelector'
 import LastebilForm from '../components/ltp/LastebilForm'
 import SemitrailerForm from '../components/ltp/SemitrailerForm'
 import VogntogForm from '../components/ltp/VogntogForm'
+import PageHeader from '../components/layout/PageHeader'
 
 const vehicleOptions: { type: VehicleType; label: string; emoji: string; description: string; icon: typeof Truck }[] = [
   {
@@ -35,15 +36,8 @@ export default function NyttelastCalculatorPage() {
   const [weightClass, setWeightClass] = useState<WeightClass>('BK10')
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="text-center space-y-2 pt-2">
-        <div className="text-4xl">⚖️</div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold">Nyttelastkalkulator</h1>
-        <p className="text-sm text-text-secondary max-w-md mx-auto">
-          Fyll inn data fra vognkortet og finn lovlig totalvekt for kjøretøyet ditt
-        </p>
-      </div>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <PageHeader path="/nyttelast-kalkulator" subtitle="Fyll inn data fra vognkortet og finn lovlig totalvekt for kjøretøyet ditt" />
 
       {/* Step 1: Vehicle type selection */}
       {!activeType ? (

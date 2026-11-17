@@ -1,4 +1,5 @@
 import type { LTPTyngdepunktInput, LTPTyngdepunktResult } from '../types/ltp-tyngdepunkt'
+import { computeVehicleGeometry } from './ltp-geometry'
 
 const FORER_VEKT = 75 // kg – standardvekt for fører
 
@@ -135,6 +136,14 @@ export function calculateLTPTyngdepunkt(input: LTPTyngdepunktInput): LTPTyngdepu
   if (input.lasteromLengde > 0 && ltpFraLasteromBakkant > input.lasteromLengde) {
     advarsler.push(
       `LTP (${ltpFraLasteromBakkant.toFixed(0)} cm fra bakkant) er utenfor lasterommet (${input.lasteromLengde} cm). Kontroller verdiene.`
+    )
+  }
+
+  // På lastebil står førerhuset over forakselen, så lasterommet må starte bak den
+  const lasterom = computeVehicleGeometry(input).lasterom
+  if (input.vehicleType === 'lastebil' && lasterom && lasterom.start < 0) {
+    advarsler.push(
+      `Lasterommet starter ${Math.round(-lasterom.start)} cm foran forakselen, der førerhuset står. Kontroller lasteromlengde, overheng og akselavstand.`
     )
   }
 

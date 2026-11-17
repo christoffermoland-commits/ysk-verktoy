@@ -24,9 +24,10 @@ export default function NotFoundPage() {
           <Link
             key={item.path}
             to={item.path}
-            className="px-3 py-1.5 rounded-lg bg-surface-secondary border border-border-default text-xs text-text-secondary hover:text-text-primary transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-secondary border border-border-default text-xs text-text-secondary hover:text-text-primary transition-colors"
           >
-            {item.emoji} {item.label}
+            <item.icon className={`w-3.5 h-3.5 ${item.colorText}`} />
+            {item.label}
           </Link>
         ))}
       </div>

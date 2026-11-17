@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Clock, Car, Calendar, Coffee, Moon, BedDouble, Calculator, ChevronDown } from 'lucide-react'
+import { Car, Calendar, Coffee, Moon, BedDouble, Calculator, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { drivingRegulations, regulationCategories } from '../data/driving-regulations'
+import PageHeader from '../components/layout/PageHeader'
 
 const iconMap = { Car, Calendar, Coffee, Moon, BedDouble }
 
@@ -18,16 +19,8 @@ export default function DrivingTimePage() {
   const [openSection, setOpenSection] = useState<string | null>('daglig-kjoring')
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
-          <Clock className="w-5 h-5 text-accent" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">Kjøre- og hviletid</h1>
-          <p className="text-sm text-text-secondary">EU-forordning 561/2006</p>
-        </div>
-      </div>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <PageHeader path="/kjore-hviletid" subtitle="EU-forordning 561/2006" />
 
       {/* Quick stats */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

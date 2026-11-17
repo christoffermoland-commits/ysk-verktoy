@@ -1,0 +1,9 @@
+# Cloudflare Pages: filene i /assets/ har innholdshash i navnet og endres aldri,
+# så nettleseren kan bruke dem fra cache i ett år uten å spørre på nytt.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Alt annet (index.html, sw.js, manifest) må alltid sjekkes på nytt,
+# ellers kan brukere bli sittende fast på en gammel versjon.
+/*
+  Strict-Transport-Security: max-age=31536000

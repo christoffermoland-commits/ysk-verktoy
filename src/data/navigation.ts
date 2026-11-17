@@ -3,8 +3,11 @@ import { Calculator, BookOpen, Clock, Crosshair, ShieldAlert, ClipboardCheck, ty
 export interface NavItem {
   path: string
   label: string
+  /** Kort navn til toppmenyen på store skjermer */
+  shortLabel: string
+  /** Navn på forsidekortet, med myk bindestrek (\u00AD) der lange ord kan deles */
+  cardTitle?: string
   icon: LucideIcon
-  emoji: string
   description: string
   color: string
   colorText: string
@@ -16,8 +19,8 @@ export const navItems: NavItem[] = [
   {
     path: '/daglig-kontroll',
     label: 'Kontroll før kjøring',
+    shortLabel: 'Kontroll',
     icon: ClipboardCheck,
-    emoji: '✅',
     description: 'Sjekkliste for kontroll av lastebil og tilhenger før kjøring',
     color: 'bg-amber-500/15',
     colorText: 'text-amber-400',
@@ -27,8 +30,8 @@ export const navItems: NavItem[] = [
   {
     path: '/ltp-kalkulator',
     label: 'LTP-kalkulator',
+    shortLabel: 'LTP',
     icon: Crosshair,
-    emoji: '🎯',
     description: 'Finn lastens tyngdepunkt i lasterommet',
     color: 'bg-orange-500/15',
     colorText: 'text-orange-400',
@@ -38,8 +41,9 @@ export const navItems: NavItem[] = [
   {
     path: '/nyttelast-kalkulator',
     label: 'Nyttelastkalkulator',
+    shortLabel: 'Nyttelast',
+    cardTitle: 'Nyttelast\u00ADkalkulator',
     icon: Calculator,
-    emoji: '⚖️',
     description: 'Beregn nyttelast for lastebil, semitrailer og vogntog',
     color: 'bg-green-500/15',
     colorText: 'text-green-400',
@@ -49,8 +53,8 @@ export const navItems: NavItem[] = [
   {
     path: '/kjore-hviletid',
     label: 'Kjøre- og hviletid',
+    shortLabel: 'Kjøretid',
     icon: Clock,
-    emoji: '⏱️',
     description: 'Regler for kjøretid, pauser og hvile – med kalkulator',
     color: 'bg-teal-500/15',
     colorText: 'text-teal-400',
@@ -60,8 +64,9 @@ export const navItems: NavItem[] = [
   {
     path: '/ulykkeshandtering',
     label: 'Ulykkeshåndtering',
+    shortLabel: 'Ulykke',
+    cardTitle: 'Ulykkes\u00ADhåndtering',
     icon: ShieldAlert,
-    emoji: '🚨',
     description: 'Sikre, varsle og hjelpe – førstemann til skadested',
     color: 'bg-red-500/15',
     colorText: 'text-red-400',
@@ -71,8 +76,8 @@ export const navItems: NavItem[] = [
   {
     path: '/fagordbok',
     label: 'Fagordbok',
+    shortLabel: 'Fagordbok',
     icon: BookOpen,
-    emoji: '📖',
     description: 'Slå opp tekniske begreper fra yrkessjåførkurs og førerkort C/CE',
     color: 'bg-purple-500/15',
     colorText: 'text-purple-400',

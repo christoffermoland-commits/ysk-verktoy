@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import {
-  ShieldAlert,
   ChevronDown,
   Phone,
   Shield,
@@ -9,6 +8,7 @@ import {
   Brain,
   FileText,
 } from 'lucide-react'
+import PageHeader from '../components/layout/PageHeader'
 
 const quickStats = [
   { label: 'Medisinsk nødhjelp', value: '113', sub: 'AMK' },
@@ -206,17 +206,8 @@ export default function UlykkeshandteringPage() {
   const [openSection, setOpenSection] = useState<string | null>('sikre')
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-red-500/15 flex items-center justify-center">
-          <ShieldAlert className="w-5 h-5 text-red-400" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">Ulykkeshåndtering</h1>
-          <p className="text-sm text-text-secondary">Førstemann til skadested – steg for steg</p>
-        </div>
-      </div>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <PageHeader path="/ulykkeshandtering" subtitle="Førstemann til skadested – steg for steg" />
 
       {/* Quick stats */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

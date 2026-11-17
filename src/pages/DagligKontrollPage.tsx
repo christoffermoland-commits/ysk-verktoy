@@ -15,6 +15,7 @@ import {
   ClipboardList,
   List,
 } from 'lucide-react'
+import PageHeader from '../components/layout/PageHeader'
 
 /* ── Forenklet sjekkliste (hovedvisning) ── */
 
@@ -257,17 +258,8 @@ export default function DagligKontrollPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-amber-500/15 flex items-center justify-center">
-          <ClipboardCheck className="w-5 h-5 text-amber-400" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">Kontroll før kjøring</h1>
-          <p className="text-sm text-text-secondary">Sjekkliste for kontroll av kjøretøy før kjøring</p>
-        </div>
-      </div>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <PageHeader path="/daglig-kontroll" subtitle="Sjekkliste for kontroll av kjøretøy før kjøring" />
 
       {/* Progress section */}
       <div className={`rounded-xl border p-4 transition-colors ${

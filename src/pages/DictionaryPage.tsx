@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react'
-import { BookOpen, Search, SortAsc, LayoutGrid } from 'lucide-react'
+import { Search, SortAsc, LayoutGrid } from 'lucide-react'
 import type { DictionaryCategory, DictionaryTerm } from '../types/dictionary'
 import { dictionaryTerms, DICTIONARY_CATEGORIES } from '../data/dictionary-terms'
 import { searchTerms } from '../utils/search'
+import PageHeader from '../components/layout/PageHeader'
 
 type ViewMode = 'alphabet' | 'category'
 
@@ -114,16 +115,8 @@ export default function DictionaryPage() {
   const isSearching = query.trim().length > 0
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
-          <BookOpen className="w-5 h-5 text-accent" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">Fagordbok</h1>
-          <p className="text-sm text-text-secondary">Teknisk ordbok for yrkessjåfør og førerkort C/CE</p>
-        </div>
-      </div>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <PageHeader path="/fagordbok" subtitle="Teknisk ordbok for yrkessjåfør og førerkort C/CE" />
 
       {/* Search */}
       <div className="relative">
